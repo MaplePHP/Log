@@ -2,8 +2,8 @@
 
 namespace MaplePHP\Log\Handlers;
 
-use MaplePHP\Http\Interfaces\StreamInterface;
 use MaplePHP\Http\Stream;
+use Psr\Http\Message\StreamInterface;
 
 class StreamHandler extends AbstractHandler
 {
@@ -21,7 +21,7 @@ class StreamHandler extends AbstractHandler
     {
         $this->file = basename($file);
         $this->dir = dirname($file) . "/";
-        $this->size = !is_null($size) ? ($size * 1024) : $size;
+        $this->size = $size !== null ? ($size * 1024) : $size;
         $this->count = $count;
     }
 
@@ -49,7 +49,7 @@ class StreamHandler extends AbstractHandler
      */
     protected function stream(): StreamInterface
     {
-        if (is_null($this->stream)) {
+        if ($this->stream === null) {
             if (!is_writable($this->dir)) {
                 throw new \Exception("The directory \"{$this->dir}\" is not writable!", 1);
             }
@@ -64,7 +64,7 @@ class StreamHandler extends AbstractHandler
      */
     protected function rotate(): void
     {
-        if (!is_null($this->size)) {
+        if ($this->size !== null) {
             $file = $this->dir . $this->file;
             $filename = $this->fileInfo("filename");
             $extension = $this->fileInfo("extension");
@@ -74,7 +74,7 @@ class StreamHandler extends AbstractHandler
                 $count = count($files);
                 sort($files);
 
-                if (!is_null($this->count) && ($count >= $this->count)) {
+                if ($this->count !== null && ($count >= $this->count)) {
                     for ($i = 0; $i < (($count - $this->count) + 1); $i++) {
                         unlink($files[$i]);
                     }
@@ -92,7 +92,7 @@ class StreamHandler extends AbstractHandler
      */
     private function fileInfo(string $key): ?string
     {
-        if (is_null($this->info)) {
+        if ($this->info === null) {
             $this->info = pathinfo($this->file);
         }
         return ($this->info[$key] ?? null);

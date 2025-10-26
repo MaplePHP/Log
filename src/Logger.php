@@ -69,7 +69,7 @@ class Logger extends AbstractLogger
      */
     protected function getDate(): string
     {
-        if (is_null($this->dateTime)) {
+        if ($this->dateTime === null) {
             $this->dateTime = new \DateTime("now");
         }
         return $this->dateTime->format(static::DATETIME_FORMAT);

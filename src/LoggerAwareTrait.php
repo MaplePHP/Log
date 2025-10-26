@@ -2,7 +2,7 @@
 
 namespace MaplePHP\Log;
 
-use MaplePHP\Log\Interfaces\LoggerInterface;
+use Psr\Log\LoggerInterface;
 
 /**
  * Basic Implementation of LoggerAwareInterface.
