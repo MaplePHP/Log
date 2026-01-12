@@ -2,7 +2,7 @@
 
 namespace MaplePHP\Log;
 
-use MaplePHP\Log\Interfaces\LoggerInterface;
+use Psr\Log\LoggerInterface;
 
 /**
  * This is a simple Logger implementation that other Loggers can inherit from.

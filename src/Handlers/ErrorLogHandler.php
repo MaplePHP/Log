@@ -7,7 +7,7 @@ class ErrorLogHandler extends AbstractHandler
     public function __construct(?string $file = null)
     {
         ini_set("log_errors", "1");
-        if (!is_null($file)) {
+        if ($file !== null) {
             ini_set("error_log", $file);
         }
     }
